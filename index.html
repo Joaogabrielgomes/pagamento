@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Pagamento</title>
+</head>
+<body>
+    <h1>Forma de Pagamento</h1>
+
+    <input placeholder="Valor da compra" id="valor"><br><br>
+    <input placeholder="Forma (dinheiro, pix, debito, credito)" id="forma"><br><br>
+
+    <button onclick="calcular()">Calcular Total</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function calcular() {
+            var valor = Number(document.getElementById('valor').value);
+            var forma = document.getElementById('forma').value.toLowerCase();
+            var total;
+
+            switch(forma) {
+                case "dinheiro":
+                case "pix":
+                    total = valor * 0.9;
+                    break;
+                case "debito":
+                    total = valor * 0.95;
+                    break;
+                case "credito":
+                    total = valor;
+                    break;
+                default:
+                    document.getElementById("resultado").innerText = "Forma de pagamento inválida!";
+                    return;
+            }
+
+            document.getElementById("resultado").innerText = "Total a pagar: R$ " + total.toFixed(2);
+        }
+    </script>
+</body>
+</html>
